@@ -1,11 +1,11 @@
 ---
-title: AirSIM 安卓客户端 0.1.11：联系人、网页电话同步与通话记录
+title: AirSIM 安卓客户端 0.1.12：联系人、网页电话同步与通话记录
 date: 2026-12-05 15:00:00
 tags: [AirSIM, MIUI, Android, MU300]
 categories: [MU300]
 ---
 
-0.1.3 发布之后，客户端又做了八个版本（v16 到 v23），到 0.1.11。这一轮主要是三件事：通话记录、联系人、网页电话同步。源码和安装包都在 linote99/AirSIM。
+0.1.3 发布之后，客户端又做了九个版本（v16 到 v24），到 0.1.12。这一轮主要是三件事：通话记录、联系人、网页电话同步。源码和安装包都在 linote99/AirSIM。
 
 ## 通话记录
 
@@ -27,6 +27,12 @@ categories: [MU300]
 
 中间还闹了个乌龙：我以为网关不记 AirSIM 通话，APP 的通话到不了网页电话。实测跑了一遍网关代码，接通入呼、未接入呼、接通出呼三条全写进通话记录，字段都对——v0.5.2 本来就记，网关不用更新。之所以现在看不到，是因为网关在 SIP 模式，AirSIM 根本没跑；切回 AirSIM 模式打一通，网页电话就能看到。
 
+## 本机通讯录（v24）
+
+不是我们的网关时，联系人之前建不了——通讯录只存在网关上。v24 加了个本机通讯录：检测到不是 Lino 网关、同步关了、Relay 够不着、还没配对，都用本机存，新建和删除不用配对也能用。是我们网关且同步开时，还是走网关通讯录，和网页电话双向同步。
+
+联系人页每条记录姓名右边有个小标签，网关是蓝色，本地是灰色，页面说明文字也跟着来源变。本机联系人不会自动合进网关，切回我们网关时显示网关的，本机的还留着，不丢。加入黑名单还是只能走网关，拦截是网关执行的。
+
 ## 短信
 
 短信页右下角加了悬浮“+”按钮，点开是新建短信页：收件人号码、短信内容、字数统计，两项填完发送按钮才变蓝，发完直接进会话。长按一个会话可以删除整个会话。
@@ -38,13 +44,13 @@ categories: [MU300]
 
 ## 下载
 
-最新版是 v0.1.11（MIUI debug v23），安装包在 Releases 里：
+最新版是 v0.1.12（MIUI debug v24），安装包在 Releases 里：
 
-- 发行版：[AirSIM v0.1.11](https://github.com/linote99/AirSIM/releases/tag/v0.1.11)
-- 安装包直链：[AirSIM-MIUI-debug-v23.apk](https://github.com/linote99/AirSIM/releases/download/v0.1.11/AirSIM-MIUI-debug-v23.apk)（1,840,621 字节）
+- 发行版：[AirSIM v0.1.12](https://github.com/linote99/AirSIM/releases/tag/v0.1.12)
+- 安装包直链：[AirSIM-MIUI-debug-v24.apk](https://github.com/linote99/AirSIM/releases/download/v0.1.12/AirSIM-MIUI-debug-v24.apk)（1,840,621 字节）
 
-源码在 [linote99/AirSIM](https://github.com/linote99/AirSIM) 的 `android/airsim-remote/`，v16 到 v23 的改动已经推上去了。
+源码在 [linote99/AirSIM](https://github.com/linote99/AirSIM) 的 `android/airsim-remote/`，v16 到 v24 的改动已经推上去了。
 
-注意：安装包是新生成的 debug 签名，和原版客户端签名不一样，不能直接覆盖原版——得先卸载原版，再装新的，装完重新配对一次。可直接覆盖安装 0.1.3 到 0.1.10。
+注意：安装包是新生成的 debug 签名，和原版客户端签名不一样，不能直接覆盖原版——得先卸载原版，再装新的，装完重新配对一次。可直接覆盖安装 0.1.3 到 0.1.11。
 
 拨号盘按键底边被切平的问题，v15 的 CircleView 改法还在等真机验证。
