@@ -1,16 +1,16 @@
 ---
 title: "U30 Air、F50 也能用 OpenAppFilter 啦！OpenWrt 上网管控适配分享📡"
-date: "2026-12-13 11:50:00"
+date: "2026-12-13 00:00:00"
 slug: "u30-air-f50-openappfilter"
 permalink: "posts/u30-air-f50-openappfilter/"
 summary: "给 MU300、U30 Air、F50 刷了 OpenWrt，想做应用识别和上网行为管控？这次把 OpenAppFilter 7.0.3 适配好了，5.4、6.18.67、7.3.8 三种内核包都已实机验证。内含插件功能介绍、内核包怎么选、安装命令和源码入口，照着 `uname -r` 对号入座，少踩内核不匹配的坑📦"
 read: "4 分钟"
 layout: post
 tags:
-  - OpenWrt
-  - OpenAppFilter
-  - U30 Air
-  - F50
+  - "OpenWrt"
+  - "OpenAppFilter"
+  - "U30 Air"
+  - "F50"
 categories:
   - 工具
 ---
