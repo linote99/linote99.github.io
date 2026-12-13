@@ -19,7 +19,9 @@ categories:
 
 Jetpac Eterna 提供免费旅行 eSIM。每次符合条件的行程可获得 100MB 通用流量；重点是，100MB 用完后，WhatsApp、Google 地图、Uber 和 Grab 这四个核心 App 仍可继续免流使用。出门查地图、叫车、发消息，旅行常用功能都照顾到了。
 
-另一块是 Usque。它是 Cloudflare WARP 客户端，通过 MASQUE 建立网络连接，也支持系统 VPN 等模式。把 Jetpac eSIM 和 Usque/WARP 组合起来，再配合 SNI 设置探索网络连接方式，就是这套“终身无限免费流量”玩法的思路。
+另一块是 Usque。它是 Cloudflare WARP 客户端，通过 MASQUE 建立网络连接，也支持系统 VPN 等模式。
+
+普通配置流程很简单：打开 Usque，进入“配置”并选择“新建场景”，设置场景名；需要时可在“高级设置”中调整常规选项，保存后连接 WARP。
 
 简单说，Jetpac eSIM 提供旅行网络入口，四个核心 App 在 100MB 用完后仍能免流；Usque/WARP 则带来新的网络组合方式。对 eSIM、WARP 和随身 Wi‑Fi 感兴趣的朋友，这套组合确实很值得研究✨
 
