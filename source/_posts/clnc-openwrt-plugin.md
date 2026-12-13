@@ -16,7 +16,14 @@ CLNC 的思路不是改 SNI，而是借运营商的定向免流通道：
 - **TCP** 走百度云加速的 CONNECT 代理（或电信 WAP 网关、UC/王卡代理），运营商按目标 IP/Host 计费，命中定向包就不扣通用流量；
 - **UDP 和特殊端口** 经 CNS 服务器中转，请求伪装成头条的 HTTP 请求，真实目标写在 `Meng:` 头里。
 
-所以插件支持六种模式：百度直连、彩信直连、UC 动态、王卡动态、电信域名、电信联通，配置来自各家模块合集。
+所以插件预置六种模式，配置来自各家模块合集：
+
+- **百度直连（联通）**：TCP 走百度云加速 CONNECT 代理，UDP 经 CNS；
+- **彩信直连（电信）**：TCP 走电信 WAP 网关 10.0.0.200，伪造 Host `mmsc.vnet.mobi`，UDP 经 CNS；
+- **UC 动态（联通）**：TCP 走 UC 浏览器代理（带 Proxy-Authorization），UDP 经 CNS；
+- **王卡动态（联通）**：TCP 走 QQ 浏览器代理，注入 Q-GUID/Q-TOKEN 和免流 Host，UDP 经 CNS；
+- **电信域名**：TCP 走百度域名 `cloudnproxy.n.shifen.com:443`，UDP 经 CNS；
+- **电信联通**：TCP 走百度 IP CONNECT，UDP 经 CNS。
 
 ## 第一个坑：核心架构
 
