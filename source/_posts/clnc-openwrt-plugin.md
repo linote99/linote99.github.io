@@ -3,7 +3,7 @@ title: "把 CLNC 免流模块移植成 OpenWrt 插件"
 date: "2026-12-13 00:00:00"
 slug: "clnc-openwrt-plugin"
 permalink: "posts/clnc-openwrt-plugin/"
-summary: ""
+summary: "手里有一堆安卓端的 CLNC 免流模块（Magisk 版），想让 MU300 路由器直接跑，局域网设备连上就免流，不用每台手机都装模块。折腾了一晚上，做成了 LuCI 插件 `luci-app-clnc`， MU300上实测通过。"
 read: "4 分钟"
 layout: post
 tags:
@@ -16,7 +16,7 @@ categories: [玩机]
 
 # 把 CLNC 免流模块移植成 OpenWrt 插件
 
-手里有一堆安卓端的 CLNC 免流模块（Magisk 版），想让 MU300 路由器直接跑，局域网设备连上就免流，不用每台手机都装模块。折腾了一晚上，做成了 LuCI 插件 `luci-app-clnc`，在第二台 MU300（kann 7.3.8 内核）上实测通过。
+手里有一堆安卓端的 CLNC 免流模块（Magisk 版），想让 MU300 路由器直接跑，局域网设备连上就免流，不用每台手机都装模块。折腾了一晚上，做成了 LuCI 插件 `luci-app-clnc`， MU300上实测通过。
 
 ## 免流原理
 
