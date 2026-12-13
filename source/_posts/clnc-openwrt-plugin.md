@@ -1,7 +1,16 @@
 ---
-title: 把 CLNC 免流模块移植成 OpenWrt 插件
-date: 2026-12-13
-tags: [OpenWrt, MU300, 免流, CLNC]
+title: "把 CLNC 免流模块移植成 OpenWrt 插件"
+date: "2026-12-13 00:00:00"
+slug: "clnc-openwrt-plugin"
+permalink: "posts/clnc-openwrt-plugin/"
+summary: ""
+read: "4 分钟"
+layout: post
+tags:
+  - "OpenWrt"
+  - "MU300"
+  - "免流"
+  - "CLNC"
 categories: [玩机]
 ---
 
