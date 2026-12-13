@@ -68,5 +68,3 @@ CLNC 的思路不是改 SNI，而是借运营商的定向免流通道：
 apk 为 aarch64_generic，OpenWrt 25.12 实测。
 
 夸克网盘下载：https://pan.quark.cn/s/7da7ec5ef740
-
-博客：[Lino笔记](https://www.linote.top)
