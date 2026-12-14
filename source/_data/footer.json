@@ -2,9 +2,18 @@
   "slogan": "把值得记住的事，写下来。",
   "copyrightLabel": "Lino笔记",
   "customLinks": [
-    { "text": "Lino盘", "url": "https://pan.linote.top/" },
-    { "text": "GitHub主页", "url": "https://github.com/linote99" },
-    { "text": "萌ICP备20263911号", "url": "https://icp.gov.moe/?keyword=20263911" }
+    {
+      "text": "Lino盘",
+      "url": "https://pan.linote.top/"
+    },
+    {
+      "text": "GitHub主页",
+      "url": "https://github.com/linote99"
+    },
+    {
+      "text": "萌ICP备20263911号",
+      "url": "https://icp.gov.moe/20263911.html"
+    }
   ],
   "aboutLinkLabel": "关于本站",
   "privacyLinkLabel": "使用与隐私",
