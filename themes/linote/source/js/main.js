@@ -221,6 +221,45 @@
   const rewardDialog = document.getElementById('reward-dialog');
   if (rewardFab && rewardDialog) setupReward(rewardFab, rewardDialog);
 
+  const socialQrDialog = document.getElementById('social-qr-dialog');
+  const socialQrImage = document.getElementById('social-qr-image');
+  const socialQrTitle = document.getElementById('social-qr-title');
+  const socialQrCaption = document.getElementById('social-qr-caption');
+  let socialQrLastFocus = null;
+  if (socialQrDialog && socialQrImage) {
+    const closeSocialQr = () => {
+      if (typeof socialQrDialog.close === 'function' && socialQrDialog.open) socialQrDialog.close();
+      else socialQrDialog.removeAttribute('open');
+    };
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-social-qr]');
+      if (!trigger) return;
+      const rawSrc = String(trigger.dataset.qrSrc || '');
+      let imageUrl;
+      try {
+        imageUrl = new URL(rawSrc, window.location.href);
+        if (imageUrl.origin !== window.location.origin || !/\/assets\/home-social-qr\/[a-f0-9]{64}\.png$/i.test(imageUrl.pathname)) return;
+      } catch (_) { return; }
+      socialQrLastFocus = trigger;
+      const label = String(trigger.dataset.qrLabel || '社交主页').slice(0, 80);
+      socialQrTitle.textContent = label + '二维码';
+      socialQrImage.alt = label + '二维码';
+      socialQrCaption.textContent = '使用手机相机扫码打开主页';
+      socialQrImage.onerror = () => { socialQrCaption.textContent = '二维码图片暂时无法加载，请稍后重试。'; };
+      socialQrImage.src = imageUrl.href;
+      if (typeof socialQrDialog.showModal === 'function') socialQrDialog.showModal();
+      else socialQrDialog.setAttribute('open', '');
+      socialQrDialog.querySelector('[data-social-qr-close]')?.focus({ preventScroll: true });
+    });
+    socialQrDialog.addEventListener('click', (event) => {
+      if (event.target === socialQrDialog || event.target.closest('[data-social-qr-close]')) closeSocialQr();
+    });
+    socialQrDialog.addEventListener('close', () => {
+      if (socialQrLastFocus && socialQrLastFocus.isConnected) socialQrLastFocus.focus({ preventScroll: true });
+      socialQrLastFocus = null;
+    });
+  }
+
   const postList = document.getElementById('post-list');
   const searchInput = document.getElementById('search');
   if (!postList || !searchInput) return;
