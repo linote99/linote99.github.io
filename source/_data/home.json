@@ -29,6 +29,14 @@
       "label": "",
       "svg": "",
       "qrUrl": ""
+    },
+    {
+      "platform": "qq",
+      "url": "",
+      "displayMode": "qr",
+      "label": "",
+      "svg": "",
+      "qrUrl": "/assets/home-social-qr/8d6f9624621a203560e2fb8973f5a005c03b6c04366d51e563dbe9af270854c9.png"
     }
   ]
 }
