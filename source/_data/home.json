@@ -12,5 +12,9 @@
   "sectionTitle": "最近的笔记",
   "sectionDescription": "把好奇心变成可以回看的记录。",
   "searchPlaceholder": "搜索标题、内容或标签…",
-  "allTagsLabel": "全部"
+  "allTagsLabel": "全部",
+  "socialLinks": [
+    { "platform": "github", "url": "https://github.com/linote99" },
+    { "platform": "x", "url": "https://x.com/linocryptoxxx?s=11" }
+  ]
 }

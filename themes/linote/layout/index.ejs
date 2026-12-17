@@ -4,6 +4,15 @@ const posts = site.posts.toArray().sort((left, right) =>
 );
 const tags = site.tags.sort('name').toArray();
 const homeCopy = site.data.home;
+const socialLabels = { behance: 'Behance', dribbble: 'Dribbble', pinterest: 'Pinterest', instagram: 'Instagram', github: 'GitHub', x: 'X', youtube: 'YouTube', custom: '自定义网站链接' };
+const socialLinks = (Array.isArray(homeCopy.socialLinks) ? homeCopy.socialLinks : []).filter((link) => {
+  if (!link || typeof link !== 'object' || Array.isArray(link) || !Object.prototype.hasOwnProperty.call(socialLabels, link.platform) || typeof link.url !== 'string') return false;
+  try { const url = new URL(link.url); return url.protocol === 'https:' && Boolean(url.hostname); } catch (_) { return false; }
+}).slice(0, 12);
+const socialLabel = (link) => {
+  if (link.platform !== 'custom') return socialLabels[link.platform];
+  try { return new URL(link.url).hostname.replace(/^www\./i, '') || socialLabels.custom; } catch (_) { return socialLabels.custom; }
+};
 %><section class="hero fade-in" aria-labelledby="hero-title">
   <div class="hero-text">
     <div class="eyebrow"><%= homeCopy.eyebrowEnglish %>&nbsp; / &nbsp;<%= homeCopy.eyebrowChinese %></div>
@@ -11,7 +20,25 @@ const homeCopy = site.data.home;
     <p class="hero-copy"><%= homeCopy.heroCopy %></p>
     <div class="hero-actions"><a class="button-primary" href="#notes"><%= homeCopy.primaryActionLabel %> <span aria-hidden="true">↘</span></a><a class="button-secondary" href="<%- url_for('/tags/') %>"><%= homeCopy.secondaryActionLabel %> <span aria-hidden="true">→</span></a></div>
   </div>
-  <div class="hero-art"><img src="<%- url_for('/assets/linote-logo.png') %>" alt="Lino笔记标志"><div class="art-caption"><span>LINO笔记 / NOTEBOOK Nº 01</span><span>EST. 2026</span></div><div class="art-mark" aria-hidden="true">✳︎</div></div>
+  <div class="hero-visual">
+    <div class="hero-art"><img src="<%- url_for('/assets/linote-logo.png') %>" alt="Lino笔记标志"><div class="art-caption"><span>LINO笔记 / NOTEBOOK Nº 01</span><span>EST. 2026</span></div><div class="art-mark" aria-hidden="true">✳︎</div></div>
+    <% if (socialLinks.length) { %>
+    <nav class="hero-social-links" aria-label="社交媒体链接">
+      <% socialLinks.forEach((link) => { const label = socialLabel(link); %>
+      <a class="hero-social-link hero-social-link--<%= link.platform %>" href="<%= link.url %>" target="_blank" rel="me noopener noreferrer" aria-label="<%= label %>" title="<%= label %>">
+        <% if (link.platform === 'behance') { %><span class="hero-social-glyph social-wordmark" aria-hidden="true">Be</span>
+        <% } else if (link.platform === 'dribbble') { %><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.25" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 4.4c4.1 3.1 7.5 8.2 9.4 14.7M4.1 8c5.5.7 11.1-.1 15.6-2.6M3.5 14.4c4.6-1.7 10.4-2.6 17-.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <% } else if (link.platform === 'pinterest') { %><span class="hero-social-glyph social-pinterest" aria-hidden="true">P</span>
+        <% } else if (link.platform === 'instagram') { %><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.1" y="3.1" width="17.8" height="17.8" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.7" r="1.1" fill="currentColor"/></svg>
+        <% } else if (link.platform === 'github') { %><span class="hero-social-glyph social-wordmark" aria-hidden="true">GH</span>
+        <% } else if (link.platform === 'x') { %><span class="hero-social-glyph social-x" aria-hidden="true">𝕏</span>
+        <% } else if (link.platform === 'youtube') { %><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 7.1a2.8 2.8 0 0 0-2-2C17.5 4.6 12 4.6 12 4.6s-5.5 0-7.2.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.3 12a29 29 0 0 0 .5 4.9 2.8 2.8 0 0 0 2 2c1.7.5 7.2.5 7.2.5s5.5 0 7.2-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.9 29 29 0 0 0-.5-4.9Z" fill="currentColor"/><path d="m10 15.5 5-3.5-5-3.5v7Z" fill="var(--bg)"/></svg>
+        <% } else { %><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.2 12h17.6M12 2.8c2.4 2.5 3.6 5.6 3.6 9.2s-1.2 6.7-3.6 9.2c-2.4-2.5-3.6-5.6-3.6-9.2S9.6 5.3 12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><% } %>
+      </a>
+      <% }); %>
+    </nav>
+    <% } %>
+  </div>
 </section>
 <div class="hero-rule"></div>
 <div class="quick-note"><span class="spark" aria-hidden="true">✳︎</span><span><%= homeCopy.quickNote %></span></div>
