@@ -14,7 +14,29 @@
   "searchPlaceholder": "搜索标题、内容或标签…",
   "allTagsLabel": "全部",
   "socialLinks": [
-    { "platform": "github", "url": "https://github.com/linote99" },
-    { "platform": "x", "url": "https://x.com/linocryptoxxx?s=11" }
+    {
+      "platform": "github",
+      "url": "https://github.com/linote99",
+      "displayMode": "link",
+      "label": "",
+      "svg": "",
+      "qrUrl": ""
+    },
+    {
+      "platform": "x",
+      "url": "https://x.com/linocryptoxxx?s=11",
+      "displayMode": "link",
+      "label": "",
+      "svg": "",
+      "qrUrl": ""
+    },
+    {
+      "platform": "coolapk",
+      "url": "https://www.coolapk.com/u/803438",
+      "displayMode": "link",
+      "label": "",
+      "svg": "",
+      "qrUrl": ""
+    }
   ]
 }
