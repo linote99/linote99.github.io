@@ -7,7 +7,7 @@ const homeCopy = site.data.home;
 const socialLabels = {
   x: 'X', github: 'GitHub', instagram: 'Instagram（INS）', youtube: 'YouTube',
   bilibili: '哔哩哔哩', zhihu: '知乎', weibo: '微博', xiaohongshu: '小红书',
-  coolapk: '酷安', qq: 'QQ', rss: 'RSS', email: '邮箱', custom: '自定义图标'
+  qq: 'QQ', rss: 'RSS', email: '邮箱', custom: '自定义图标'
 };
 const socialPlatforms = new Set(Object.keys(socialLabels));
 function normalizeSocialHref(link) {
@@ -95,11 +95,12 @@ function socialIcon(link) {
   };
   if (link.platform === 'zhihu') return '<span class="hero-social-glyph hero-social-glyph--zhihu" aria-hidden="true">知</span>';
   if (link.platform === 'xiaohongshu') return '<span class="hero-social-glyph hero-social-glyph--xiaohongshu" aria-hidden="true">小红书</span>';
-  if (link.platform === 'coolapk') return '<span class="hero-social-glyph hero-social-glyph--coolapk" aria-hidden="true">酷</span>';
   return icons[link.platform] || '<span class="hero-social-glyph" aria-hidden="true">↗</span>';
 }
 const socialLinks = (Array.isArray(homeCopy.socialLinks) ? homeCopy.socialLinks : []).filter((link) => {
-  if (!link || typeof link !== 'object' || Array.isArray(link) || !socialPlatforms.has(link.platform) || typeof link.url !== 'string' || !normalizeSocialHref(link)) return false;
+  if (!link || typeof link !== 'object' || Array.isArray(link) || !socialPlatforms.has(link.platform) || typeof link.url !== 'string') return false;
+  if (link.displayMode !== 'qr' && !normalizeSocialHref(link)) return false;
+  if (link.displayMode === 'qr' && link.url.trim() && !normalizeSocialHref(link)) return false;
   if (link.platform === 'custom' && (!String(link.label || '').trim() || !sanitizeSocialSvg(link.svg))) return false;
   if (link.displayMode === 'qr' && !/^\/assets\/home-social-qr\/[a-f0-9]{64}\.png$/i.test(String(link.qrUrl || ''))) return false;
   return true;
