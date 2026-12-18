@@ -81,12 +81,16 @@ MU300/U30 Air 揣兜里，信号、流量、速率想看一眼还得掏手机开
 
 官方后台会话过期插件会自动重登录，不用去网页手动登。连接成功的设备自动存历史，下次点选回填，覆盖升级自动恢复。
 
-## 支持手环
+## 支持设备
 
-- 8 Pro / 9 Pro / 10 Pro（336×480）原生排版
-- 8 / 9 标准版（192×490）、10 / 11 标准版（212×520）窄屏自适应大字堆叠排版
+- 小米手环标准版：8 / 9 / 10 / 11
+- 小米手环 Pro：8 Pro / 9 Pro / 10 Pro
+- Redmi Watch：5 / 5 eSIM / 6
+- 小米 Watch：S3 / S4 / S5（含 41mm 版）
 
-![窄屏版](/images/2026/12/network-panel-home-narrow.png)
+![竖屏窄屏排版示例](/images/2026/12/network-panel-home-narrow.png)
+
+![圆形屏幕排版示例](/images/2026/12/network-panel-watch-round.png)
 
 ## 使用说明
 
