@@ -61,7 +61,7 @@ MU300/U30 Air 揣兜里，信号、流量、速率想看一眼还得掏手机开
 
 ![lite版重启页](/images/2026/12/network-panel-lite-reboot.png)
 
-lite 版正在走 AstroBox 免费发布：插件已提交到官方插件仓库审核，手表应用在 CreatorConsole 提交中。
+网络面板lite 的 AstroBox 插件和手表快应用现均已通过审核并上架：[在 AstroBox 中打开网络面板lite](https://abox.run/open?source=resv2&id=com.linote.mu300band.lite&provider=OfficialV2)。
 
 ## 无数据提示和模拟展示
 
